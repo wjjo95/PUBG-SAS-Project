@@ -1,0 +1,59 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA work.pubg_trainV2
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: Read 20 rows from DATALINES.
+NOTE: Wrote work.pubg_trainV2 (20 rows, 29 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA work.pubgtrain
+
+
+NOTE: Read 20 rows from work.pubg_trainV2.
+NOTE: Wrote work.pubgtrain (20 rows, 19 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: Option TITLE changed to Descriptive Statistics Using PROC UNIVARIATE for Kills.
+NOTE: PROC UNIVARIATE
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=640px, height=480px, format=SVG).
+NOTE: Option TITLE changed to Correlation Analysis.
+NOTE: PROC CORR data=work.pubgtrain
+
+NOTE: ODS Graphics is ON (width=640px, height=480px, format=SVG).
+NOTE: Option TITLE changed to Backwards Selection.
+NOTE: PROC REG data=work.pubgtrain
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   roadKills = 0
+NOTE:   vehicleDestroys = 0
+NOTE: ODS plot written: reg_rsquare.spec.json
+NOTE: PROC REG ODS Graphics generated.
+NOTE: ODS Graphics is ON (width=640px, height=480px, format=SVG).
+NOTE: Option TITLE changed to Backwards Selection.
+NOTE: PROC REG data=work.pubgtrain
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   vehicleDestroys = 0
+NOTE: ODS plot written: reg_rsquare.spec.json
+NOTE: PROC REG ODS Graphics generated.
+NOTE: ODS Graphics is OFF.
+NOTE: Option TITLE changed to Multiple Linear Regression Model for Predicting kills.
+NOTE: PROC REG data=work.pubgtrain
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   vehicleDestroys = 0
+NOTE: ODS plot written: reg_residuals_vs_predicted.spec.json
+NOTE: ODS plot written: reg_residual_histogram_panel.spec.json
+NOTE: ODS plot written: reg_residuals_vs_obs_order.spec.json
+NOTE: ODS plot written: reg_qq_plot.spec.json
+NOTE: ODS plot written: reg_cooksd.spec.json
+NOTE: ODS plot written: reg_rsquare.spec.json
+NOTE: PROC REG ODS Graphics generated.

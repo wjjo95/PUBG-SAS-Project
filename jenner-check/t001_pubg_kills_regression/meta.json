@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_pubg_kills_regression",
+  "source_file": "Project Code (1).sas",
+  "source_blob_sha": "49431354d1dbb7bd3157a7d300b573ba99e91825",
+  "source_commit": "1b4ca8a578c12194210576c5be8a40a702851ea6",
+  "notes": "PUBG kills multiple-linear-regression script (DATA step log_kills transform -> PROC UNIVARIATE -> PROC CORR -> PROC REG x3 backward-selection). The original PROC IMPORT read a hardcoded personal path (/home/u58560613/.../train_V2.csv); replaced here with an inline DATALINES step carrying 20 rows in the same PUBG train_V2.csv column shape, filtered to matchType=solo-fpp like the original (the run_jenner.sh runner uploads only script+autoexec text, not sibling data files, so the bundle can't depend on an external input CSV). The unused LIBNAME Capstone (never read from downstream in the original) is omitted. Everything from the DATA step onward is the author's own logic, unmodified."
+}
