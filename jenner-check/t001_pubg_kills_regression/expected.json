@@ -1,0 +1,16 @@
+{
+  "_captured_at": "2026-08-17T09:33:00Z",
+  "_captured_run_id": "r_cf395ef18e0a4937b4241c0ae153009c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Read 20 rows from DATALINES.",
+    "NOTE: Wrote work.pubg_trainV2 (20 rows, 29 columns).",
+    "NOTE: Wrote work.pubgtrain (20 rows, 19 columns).",
+    "NOTE: PROC UNIVARIATE",
+    "NOTE: PROC CORR data=work.pubgtrain",
+    "NOTE: PROC REG: processed 1 job(s) in batch"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

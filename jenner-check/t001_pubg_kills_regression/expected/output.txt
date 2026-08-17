@@ -1,0 +1,217 @@
+                                 Descriptive Statistics Using PROC UNIVARIATE for Kills
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  log_kills
+
+                                                        Moments
+
+N                                 20    Sum Weights                       20
+Mean                        0.667041    Sum Observations           13.340824
+Std Deviation               0.628073    Variance                    0.394476
+Skewness                    0.224495    Kurtosis                   -1.382052
+Uncorrected SS             16.393924    Corrected SS                7.495045
+Coeff Variation            94.158096    Std Error Mean              0.140441
+
+        Basic Statistical Measures         
+
+Location            Variability            
+--------  --------  -------------  --------
+Mean      0.667041  Std Deviation  0.628073
+Median    0.693147  Variance       0.394476
+Mode      0.000000  Range          1.791759
+
+Quantiles (Definition 5)
+
+Quantile    Estimate
+----------  --------
+0% Min      0.000000
+1%          0.000000
+5%          0.000000
+10%         0.000000
+25% Q1      0.000000
+50% Median  0.693147
+75% Q3      1.098612
+90%         1.497866
+95%         1.700599
+99%         1.791759
+100% Max    1.791759
+
+         Extreme Observations         
+
+      Lowest             Highest
+   Value       Obs     Value       Obs
+--------  --------  --------  --------
+0.000000         2  1.098612        20
+0.000000         4  1.386294         3
+0.000000         6  1.386294        12
+0.000000         9  1.609438         7
+0.000000        11  1.791759        17
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  4.749603    Pr > |t|    0.0001
+                                    Sign           M         6    Pr >= |M|   0.0005
+                                    Signed Rank    S        39    Pr >= |S|   0.0005
+
+                                                  Correlation Analysis
+
+                    The CORR Procedure
+          11 Variables:    winPlacePerc   boosts   heals   vehicleDestroys   longestKill   walkDistance   matchDuration   rideDistance   roadKills   swimDistance   weaponsAcquired
+                    Simple Statistics
+Variable         N      Mean   Std Dev       Sum   Minimum   Maximum
+--------  --------  --------  --------  --------  --------  --------
+winPlacePerc           20     0.43368    0.32711      8.67350     0.00560     0.96630
+boosts                 20     2.20000    1.76516     44.00000     0.00000     6.00000
+heals                  20     1.40000    1.46539     28.00000     0.00000     5.00000
+vehicleDestroys        20     0.00000    0.00000      0.00000     0.00000     0.00000
+longestKill            20    64.01500   71.67990   1280.30000     0.00000   225.70000
+walkDistance           20  1136.75000  957.83087  22735.00000    60.20000  3120.50000
+matchDuration          20  1512.00000  141.48089  30240.00000  1250.00000  1750.00000
+rideDistance           20   385.30000  419.89871   7706.00000     0.00000  1350.20000
+roadKills              20     0.00000    0.00000      0.00000     0.00000     0.00000
+swimDistance           20     5.49000    8.48112    109.80000     0.00000    26.40000
+weaponsAcquired        20     3.45000    2.11449     69.00000     1.00000     8.00000
+log_kills              20     0.66704    0.62807     13.34082     0.00000     1.79176
+   Pearson Correlation Coefficients, N = 20
+          Prob > |r| under H0: Rho=0
+            winPlacePerc    boosts     heals  vehicleDestroys  longestKill  walkDistance  matchDuration  rideDistance  roadKills  swimDistance  weaponsAcquired
+--------  --------  --------  --------  --------  --------  --------  --------  --------  --------  --------  --------
+log_kills   0.96836   0.96682   0.94920         .   0.95913   0.95504   0.91051   0.88679         .   0.85613   0.96313
+            <.0001    <.0001    <.0001         .    <.0001    <.0001    <.0001    <.0001         .    <.0001    <.0001
+                                                  Backwards Selection
+
+                                                   The REG Procedure                                                    
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: log_kills                                              
+
+Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+---------------  --------  --------------  -----------  --------  --------
+Model                  12         7.47938      0.62328    278.53    <.0001
+Error                   7         0.01566      0.00224                    
+Corrected Total        19         7.49505                                 
+
+Root MSE           0.04730    R-Square            0.9979
+Dependent Mean       0.66704    Adj R-Sq            0.9943
+Coeff Var          7.09177
+
+                          Parameter Estimates                          
+
+Variable               DF  Estimate  Standard Error   t Value  Pr > |t|
+---------------  --------  --------  --------------  --------  --------
+Intercept               1   1.39181         0.50474      2.76    0.0282
+boosts                  1  -0.04771         0.06412     -0.74    0.4811
+damageDealt             1   0.00116         0.00156      0.74    0.4823
+headshotKills           1  -0.74098         0.13421     -5.52    0.0009
+heals                   1   0.16911         0.05042      3.35    0.0122
+killPoints              1  -0.00031         0.00010     -3.08    0.0177
+killStreaks             1   0.64323         0.13744      4.68    0.0023
+longestKill             1  -0.00213         0.00309     -0.69    0.5124
+matchDuration           1  -0.00094         0.00033     -2.86    0.0243
+rideDistance            1   0.00045         0.00027      1.65    0.1433
+roadKills               0   0.00000                         .         .
+swimDistance            1  -0.00335         0.02037     -0.16    0.8741
+vehicleDestroys         0   0.00000                         .         .
+walkDistance            1   0.00031         0.00019      1.59    0.1552
+weaponsAcquired         1  -0.02228         0.09065     -0.25    0.8129
+
+      Summary of Backward Elimination       
+
+    Step  Variable Entered/Removed  Variable
+--------  ------------------------  --------
+
+                                                  Backwards Selection
+
+                                                   The REG Procedure                                                    
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: log_kills                                              
+
+Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+---------------  --------  --------------  -----------  --------  --------
+Model                   4         7.38248      1.84562    245.95    <.0001
+Error                  15         0.11256      0.00750                    
+Corrected Total        19         7.49505                                 
+
+Root MSE           0.08663    R-Square            0.9850
+Dependent Mean       0.66704    Adj R-Sq            0.9810
+Coeff Var         12.98660
+
+                          Parameter Estimates                          
+
+Variable               DF  Estimate  Standard Error   t Value  Pr > |t|
+---------------  --------  --------  --------------  --------  --------
+Intercept               1  -0.10873         0.04830     -2.25    0.0398
+heals                   1   0.12624         0.06908      1.83    0.0876
+longestKill             1   0.00840         0.00216      3.88    0.0015
+swimDistance            1  -0.06464         0.00842     -7.67    <.0001
+vehicleDestroys         0   0.00000                         .         .
+walkDistance            1   0.00037         0.00012      3.14    0.0067
+
+               Summary of Backward Elimination               
+
+    Step  Variable Entered/Removed  Variable           Pr > F
+--------  ------------------------  ---------------  --------
+       1  Removed                   matchduration      0.9677
+       2  Removed                   ridedistance       0.7658
+       3  Removed                   boosts             0.6595
+       4  Removed                   weaponsacquired    0.6002
+
+                                 Multiple Linear Regression Model for Predicting kills
+
+                                                   The REG Procedure                                                    
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: log_kills                                              
+
+Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+---------------  --------  --------------  -----------  --------  --------
+Model                   9         7.41340      0.82371    100.89    <.0001
+Error                  10         0.08164      0.00816                    
+Corrected Total        19         7.49505                                 
+
+Root MSE           0.09036    R-Square            0.9891
+Dependent Mean       0.66704    Adj R-Sq            0.9793
+Coeff Var         13.54570
+
+                          Parameter Estimates                          
+
+Variable               DF  Estimate  Standard Error   t Value  Pr > |t|
+---------------  --------  --------  --------------  --------  --------
+Intercept               1   0.11841         0.67796      0.17    0.8648
+boosts                  1   0.00339         0.10905      0.03    0.9758
+winPlacePerc            1   1.33451         0.74629      1.79    0.1040
+heals                   1   0.17586         0.07759      2.27    0.0469
+matchDuration           1  -0.00014         0.00047     -0.30    0.7707
+longestKill             1   0.00721         0.00292      2.47    0.0332
+rideDistance            1  -0.00014         0.00041     -0.35    0.7364
+swimDistance            1  -0.03567         0.02752     -1.30    0.2241
+vehicleDestroys         0   0.00000                         .         .
+walkDistance            1  -0.00021         0.00038     -0.55    0.5974
+weaponsAcquired         1  -0.01454         0.14659     -0.10    0.9230
+
+               Output Statistics                
+
+     Obs  Dep Var log_kills  Predicted  Residual
+--------  -----------------  ---------  --------
+       1             0.6931     0.6996   -0.0064
+       2             0.0000    -0.1028    0.1028
+       3             1.3863     1.3150    0.0713
+       4             0.0000     0.0783   -0.0783
+       5             1.0986     1.0423    0.0563
+       6             0.0000     0.1065   -0.1065
+       7             1.6094     1.6666   -0.0572
+       8             0.6931     0.7808   -0.0876
+       9             0.0000     0.0567   -0.0567
+      10             1.0986     1.0479    0.0507
+      11             0.0000    -0.0820    0.0820
+      12             1.3863     1.4433   -0.0570
+      13             0.6931     0.6556    0.0376
+      14             0.0000     0.0526   -0.0526
+      15             1.0986     1.0377    0.0609
+      16             0.0000    -0.0753    0.0753
+      17             1.7918     1.7995   -0.0078
+      18             0.6931     0.7352   -0.0421
+      19             0.0000     0.0317   -0.0317
+      20             1.0986     1.0516    0.0471
+
